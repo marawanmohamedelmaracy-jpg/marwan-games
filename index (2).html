@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARWAN GAMES</title>
+<style>
+:root{--bg:#070b16;--panel:#111a2e;--blue:#1687ff;--cyan:#39d5ff;--text:#f4f8ff;--muted:#a8b6ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#14264b 0,#070b16 48%);color:var(--text);font-family:Arial,Tahoma,sans-serif;min-height:100vh}
+header{padding:28px 18px 18px;text-align:center;border-bottom:1px solid #20375b}
+.logo{font-size:clamp(30px,8vw,48px);font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 0 18px #1687ff}
+.logo span{color:var(--cyan)}header p{color:var(--muted);margin:9px 0 0}
+main{max-width:980px;margin:auto;padding:22px 16px 50px}
+.search{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #29456e;background:#0d1628;color:white;font-size:16px;outline:none}
+h2{font-size:22px;margin:26px 0 14px}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(145deg,#172744,#0d1526);border:1px solid #25436d;border-radius:18px;padding:17px;min-height:130px;box-shadow:0 8px 24px #0005}
+.emoji{font-size:32px}.card h3{margin:9px 0 5px}.card p{margin:0;color:var(--muted);font-size:13px}
+button{background:linear-gradient(90deg,#0877ed,#18b8ff);border:0;color:white;padding:11px 17px;border-radius:12px;font-weight:bold;font-size:15px;margin-top:13px;cursor:pointer}
+.gamebox{margin-top:22px;background:#0d1628;border:1px solid #29456e;border-radius:18px;padding:16px}
+#board{height:230px;background:linear-gradient(#102c4b,#091426);border-radius:13px;position:relative;overflow:hidden;border:1px solid #24456c}
+#star{position:absolute;font-size:30px;cursor:pointer;user-select:none;display:none}
+.info{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px;margin-top:12px}
+footer{text-align:center;color:#8294b2;padding:20px;font-size:13px}
+@media(min-width:650px){.categories{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="logo">MARWAN <span>GAMES</span></div><p>عالم الألعاب الخاص بيك 🎮</p></header>
+<main>
+<input id="search" class="search" placeholder="🔎 ابحث عن قسم ألعاب..." oninput="filterCards()">
+<h2>اختار عالمك</h2>
+<section class="categories" id="cards">
+ <article class="card"><div class="emoji">🚙</div><h3>ألعاب سيارات</h3><p>سباقات وقيادة ومغامرات</p></article>
+ <article class="card"><div class="emoji">✈️</div><h3>ألعاب طيران</h3><p>طائرات ومحاكاة الطيران</p></article>
+ <article class="card"><div class="emoji">⚽</div><h3>ألعاب كورة</h3><p>كرة قدم وتحديات</p></article>
+ <article class="card"><div class="emoji">🕹️</div><h3>ألعاب متنوعة</h3><p>تحديات وألعاب خفيفة</p></article>
+</section>
+<section class="gamebox">
+<h2 style="margin-top:0">⭐ لعبة جمع النجوم</h2>
+<p style="color:var(--muted);line-height:1.7">اضغط على ابدأ، وبعدها المس النجمة كل ما تظهر. اجمع أكبر عدد خلال 20 ثانية!</p>
+<div id="board"><span id="star" onclick="hitStar()">⭐</span><div id="message" style="position:absolute;inset:0;display:grid;place-items:center;color:#b9d7ff">اضغط «ابدأ اللعب» للبدء</div></div>
+<div class="info"><span>النقاط: <b id="score">0</b></span><span>الوقت: <b id="time">20</b> ثانية</span></div>
+<button onclick="startGame()">ابدأ اللعب</button>
+</section>
+</main>
+<footer>© 2026 MARWAN GAMES — موقع ألعابك الخاص</footer>
+<script>
+let score=0,time=20,timer=null;
+const star=document.getElementById('star'),board=document.getElementById('board'),msg=document.getElementById('message');
+function startGame(){clearInterval(timer);score=0;time=20;document.getElementById('score').textContent=score;document.getElementById('time').textContent=time;msg.style.display='none';star.style.display='block';moveStar();timer=setInterval(()=>{time--;document.getElementById('time').textContent=time;if(time<=0){clearInterval(timer);star.style.display='none';msg.style.display='grid';msg.textContent='انتهى الوقت! نتيجتك: '+score+' ⭐';}},1000)}
+function moveStar(){let maxX=board.clientWidth-38,maxY=board.clientHeight-38;star.style.left=Math.max(0,Math.random()*maxX)+'px';star.style.top=Math.max(0,Math.random()*maxY)+'px'}
+function hitStar(){if(time>0){score++;document.getElementById('score').textContent=score;moveStar()}}
+function filterCards(){let q=document.getElementById('search').value.trim();document.querySelectorAll('.card').forEach(c=>c.style.display=c.innerText.includes(q)?'block':'none')}
+</script>
+</body></html>
